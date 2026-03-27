@@ -1,0 +1,13 @@
+root = true
+
+[*.CBL]
+indent_style = space
+indent_size = 7
+max_line_length = 72
+end_of_line = lf
+charset = utf-8
+
+[*.CPY]
+indent_style = space
+indent_size = 7
+max_line_length = 72

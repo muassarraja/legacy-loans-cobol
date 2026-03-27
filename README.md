@@ -64,6 +64,26 @@ Generates a full amortisation schedule for each loan, showing per-period interes
 | `FILLER`               | `X(2)`          | 2     | *(padding)*                     |
 | **Total**              |                 | **94**|                                 |
 
+## Field width cross-references
+
+The following external files depend on field widths defined in this repo's copybooks:
+
+| Field | PIC Clause | Dependent file | Repo |
+|---|---|---|---|
+| `LOAN-ACCOUNT-NUMBER` | `PIC 9(10)` | `LoanCobolAdapter.java` | `banking-java-gateway` |
+| `LOAN-ACCOUNT-NUMBER` | `PIC 9(10)` | `LoanApplication.java` `@Size(min=10, max=10)` | `banking-java-gateway` |
+| `LOAN-ACCOUNT-NUMBER` | `PIC 9(10)` | `LoanApplicationEvent.avsc` `accountNumber` | `banking-kafka-schemas` |
+| `LOAN-ACCOUNT-NUMBER` | `PIC 9(10)` | `loan_consumer.py` `len(account_number) != 10` | `banking-notifications-service` |
+| `LOAN-ACCOUNT-NUMBER` | `PIC 9(10)` | `V2__add_loan_cache.sql` `CHAR(10)` | `banking-infrastructure` |
+| `LOAN-ID` | `PIC 9(12)` | `LoanCobolAdapter.java` | `banking-java-gateway` |
+| `LOAN-ID` | `PIC 9(12)` | `V2__add_loan_cache.sql` `CHAR(12)` | `banking-infrastructure` |
+| `PRINCIPAL-AMOUNT` | `PIC S9(11)V99` | `LoanCobolAdapter.java` | `banking-java-gateway` |
+| `INTEREST-RATE` | `PIC 9(3)V99` | `LoanCobolAdapter.java` | `banking-java-gateway` |
+| `LOAN-TERM-MONTHS` | `PIC 9(4)` | `LoanCobolAdapter.java` | `banking-java-gateway` |
+| `OUTSTANDING-BALANCE` | `PIC S9(11)V99` | `LoanCobolAdapter.java` | `banking-java-gateway` |
+
+> **⚠️ Critical cross-repo dependency:** `LOAN-ACCOUNT-NUMBER PIC 9(10)` in `LOAN.CPY` must always match the width of `ACCOUNT-NUMBER PIC 9(10)` in `legacy-accounts-cobol/copybooks/ACCOUNT.CPY`. Additionally, `LOAN.CPY` field widths are mirrored as constants in `banking-java-gateway/src/main/java/com/demo/banking/bridge/LoanCobolAdapter.java`.
+
 ## Role in Migration
 
 This COBOL system is the source-of-truth for loan processing logic. The `banking-java-gateway` project reads the same fixed-width data files and translates COBOL record layouts into Java objects via `LoanCobolAdapter`. The migration goal is to replace these batch COBOL programs with equivalent Java services while maintaining byte-level compatibility with the existing data files during the transition period.
