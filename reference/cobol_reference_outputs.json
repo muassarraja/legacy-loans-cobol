@@ -1,0 +1,610 @@
+{
+  "schema_version": 1,
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "compile_command": "cobc -x -I copybooks programs/LOANRATE.CBL -o <bin>",
+  "source_program": "programs/LOANRATE.CBL",
+  "copybook": "copybooks/LOAN.CPY",
+  "total_cases": 30,
+  "results": [
+    {
+      "id": "repo_master_01_mortgage_250k",
+      "category": "repo_samples",
+      "input": {
+        "loan_id": 1,
+        "account_number": 1,
+        "loan_type": "MORT",
+        "principal": "250000.00",
+        "annual_rate_pct": "6.50",
+        "term_months": 360
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 1,
+        "error_message": null,
+        "payment_display": "$1,580.16",
+        "payment_decimal": "1580.16",
+        "raw_line": "LOAN 000000000001 PRINCIPAL=+00000250000.00 RATE=006.50 TERM=0360 PAYMENT=     $1,580.16"
+      }
+    },
+    {
+      "id": "repo_master_02_auto_150k",
+      "category": "repo_samples",
+      "input": {
+        "loan_id": 2,
+        "account_number": 2,
+        "loan_type": "AUTO",
+        "principal": "150000.00",
+        "annual_rate_pct": "8.90",
+        "term_months": 60
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 2,
+        "error_message": null,
+        "payment_display": "$3,106.47",
+        "payment_decimal": "3106.47",
+        "raw_line": "LOAN 000000000002 PRINCIPAL=+00000150000.00 RATE=008.90 TERM=0060 PAYMENT=     $3,106.47"
+      }
+    },
+    {
+      "id": "repo_master_03_personal_50k",
+      "category": "repo_samples",
+      "input": {
+        "loan_id": 3,
+        "account_number": 3,
+        "loan_type": "PERS",
+        "principal": "50000.00",
+        "annual_rate_pct": "12.00",
+        "term_months": 36
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 3,
+        "error_message": null,
+        "payment_display": "$1,660.71",
+        "payment_decimal": "1660.71",
+        "raw_line": "LOAN 000000000003 PRINCIPAL=+00000050000.00 RATE=012.00 TERM=0036 PAYMENT=     $1,660.71"
+      }
+    },
+    {
+      "id": "repo_input_04_mortgage_300k",
+      "category": "repo_samples",
+      "input": {
+        "loan_id": 4,
+        "account_number": 4,
+        "loan_type": "MORT",
+        "principal": "300000.00",
+        "annual_rate_pct": "5.50",
+        "term_months": 360
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 4,
+        "error_message": null,
+        "payment_display": "$1,703.36",
+        "payment_decimal": "1703.36",
+        "raw_line": "LOAN 000000000004 PRINCIPAL=+00000300000.00 RATE=005.50 TERM=0360 PAYMENT=     $1,703.36"
+      }
+    },
+    {
+      "id": "repo_input_05_personal_80k",
+      "category": "repo_samples",
+      "input": {
+        "loan_id": 5,
+        "account_number": 5,
+        "loan_type": "PERS",
+        "principal": "80000.00",
+        "annual_rate_pct": "15.00",
+        "term_months": 24
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 5,
+        "error_message": null,
+        "payment_display": "$3,878.93",
+        "payment_decimal": "3878.93",
+        "raw_line": "LOAN 000000000005 PRINCIPAL=+00000080000.00 RATE=015.00 TERM=0024 PAYMENT=     $3,878.93"
+      }
+    },
+    {
+      "id": "rounding_exact_half_cent_1m",
+      "category": "rounding",
+      "input": {
+        "loan_id": 101,
+        "account_number": 101,
+        "loan_type": "PERS",
+        "principal": "10001.00",
+        "annual_rate_pct": "6.00",
+        "term_months": 1
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 101,
+        "error_message": null,
+        "payment_display": "$10,051.00",
+        "payment_decimal": "10051.00",
+        "raw_line": "LOAN 000000000101 PRINCIPAL=+00000010001.00 RATE=006.00 TERM=0001 PAYMENT=    $10,051.00"
+      }
+    },
+    {
+      "id": "rounding_below_half_cent_1m",
+      "category": "rounding",
+      "input": {
+        "loan_id": 102,
+        "account_number": 102,
+        "loan_type": "PERS",
+        "principal": "10000.50",
+        "annual_rate_pct": "6.00",
+        "term_months": 1
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 102,
+        "error_message": null,
+        "payment_display": "$10,050.50",
+        "payment_decimal": "10050.50",
+        "raw_line": "LOAN 000000000102 PRINCIPAL=+00000010000.50 RATE=006.00 TERM=0001 PAYMENT=    $10,050.50"
+      }
+    },
+    {
+      "id": "rounding_near_penny_truncation",
+      "category": "rounding",
+      "input": {
+        "loan_id": 103,
+        "account_number": 103,
+        "loan_type": "PERS",
+        "principal": "10001.98",
+        "annual_rate_pct": "6.00",
+        "term_months": 1
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 103,
+        "error_message": null,
+        "payment_display": "$10,051.98",
+        "payment_decimal": "10051.98",
+        "raw_line": "LOAN 000000000103 PRINCIPAL=+00000010001.98 RATE=006.00 TERM=0001 PAYMENT=    $10,051.98"
+      }
+    },
+    {
+      "id": "rounding_near_dollar_truncation",
+      "category": "rounding",
+      "input": {
+        "loan_id": 104,
+        "account_number": 104,
+        "loan_type": "PERS",
+        "principal": "9999.99",
+        "annual_rate_pct": "12.00",
+        "term_months": 1
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 104,
+        "error_message": null,
+        "payment_display": "$10,099.98",
+        "payment_decimal": "10099.98",
+        "raw_line": "LOAN 000000000104 PRINCIPAL=+00000009999.99 RATE=012.00 TERM=0001 PAYMENT=    $10,099.98"
+      }
+    },
+    {
+      "id": "rounding_exact_monthly_rate_12pct_12m",
+      "category": "rounding",
+      "input": {
+        "loan_id": 105,
+        "account_number": 105,
+        "loan_type": "AUTO",
+        "principal": "10000.00",
+        "annual_rate_pct": "12.00",
+        "term_months": 12
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 105,
+        "error_message": null,
+        "payment_display": "$888.48",
+        "payment_decimal": "888.48",
+        "raw_line": "LOAN 000000000105 PRINCIPAL=+00000010000.00 RATE=012.00 TERM=0012 PAYMENT=       $888.48"
+      }
+    },
+    {
+      "id": "rounding_repeating_rate_7pct_360m",
+      "category": "rounding",
+      "input": {
+        "loan_id": 106,
+        "account_number": 106,
+        "loan_type": "MORT",
+        "principal": "200000.00",
+        "annual_rate_pct": "7.00",
+        "term_months": 360
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 106,
+        "error_message": null,
+        "payment_display": "$1,330.60",
+        "payment_decimal": "1330.60",
+        "raw_line": "LOAN 000000000106 PRINCIPAL=+00000200000.00 RATE=007.00 TERM=0360 PAYMENT=     $1,330.60"
+      }
+    },
+    {
+      "id": "rounding_repeating_rate_11pct_120m",
+      "category": "rounding",
+      "input": {
+        "loan_id": 107,
+        "account_number": 107,
+        "loan_type": "MORT",
+        "principal": "75000.00",
+        "annual_rate_pct": "11.00",
+        "term_months": 120
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 107,
+        "error_message": null,
+        "payment_display": "$1,033.12",
+        "payment_decimal": "1033.12",
+        "raw_line": "LOAN 000000000107 PRINCIPAL=+00000075000.00 RATE=011.00 TERM=0120 PAYMENT=     $1,033.12"
+      }
+    },
+    {
+      "id": "rounding_fractional_principal_cents",
+      "category": "rounding",
+      "input": {
+        "loan_id": 108,
+        "account_number": 108,
+        "loan_type": "PERS",
+        "principal": "12345.67",
+        "annual_rate_pct": "4.75",
+        "term_months": 48
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 108,
+        "error_message": null,
+        "payment_display": "$282.91",
+        "payment_decimal": "282.91",
+        "raw_line": "LOAN 000000000108 PRINCIPAL=+00000012345.67 RATE=004.75 TERM=0048 PAYMENT=       $282.91"
+      }
+    },
+    {
+      "id": "boundary_zero_interest_rate",
+      "category": "zero_and_min",
+      "input": {
+        "loan_id": 201,
+        "account_number": 201,
+        "loan_type": "PERS",
+        "principal": "10000.00",
+        "annual_rate_pct": "0.00",
+        "term_months": 12
+      },
+      "cobol_output": {
+        "status": "error",
+        "loan_id": 201,
+        "error_message": "SIZE ERROR IN PAYMENT CALC",
+        "payment_display": null,
+        "payment_decimal": null,
+        "raw_line": "LOAN 000000000201 ERROR: SIZE ERROR IN PAYMENT CALC"
+      }
+    },
+    {
+      "id": "boundary_zero_term_months",
+      "category": "zero_and_min",
+      "input": {
+        "loan_id": 202,
+        "account_number": 202,
+        "loan_type": "PERS",
+        "principal": "10000.00",
+        "annual_rate_pct": "5.00",
+        "term_months": 0
+      },
+      "cobol_output": {
+        "status": "error",
+        "loan_id": 202,
+        "error_message": "SIZE ERROR IN PAYMENT CALC",
+        "payment_display": null,
+        "payment_decimal": null,
+        "raw_line": "LOAN 000000000202 ERROR: SIZE ERROR IN PAYMENT CALC"
+      }
+    },
+    {
+      "id": "boundary_zero_rate_and_zero_term",
+      "category": "zero_and_min",
+      "input": {
+        "loan_id": 203,
+        "account_number": 203,
+        "loan_type": "PERS",
+        "principal": "10000.00",
+        "annual_rate_pct": "0.00",
+        "term_months": 0
+      },
+      "cobol_output": {
+        "status": "error",
+        "loan_id": 203,
+        "error_message": "SIZE ERROR IN PAYMENT CALC",
+        "payment_display": null,
+        "payment_decimal": null,
+        "raw_line": "LOAN 000000000203 ERROR: SIZE ERROR IN PAYMENT CALC"
+      }
+    },
+    {
+      "id": "boundary_zero_principal",
+      "category": "zero_and_min",
+      "input": {
+        "loan_id": 204,
+        "account_number": 204,
+        "loan_type": "PERS",
+        "principal": "0.00",
+        "annual_rate_pct": "5.00",
+        "term_months": 12
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 204,
+        "error_message": null,
+        "payment_display": "$0.00",
+        "payment_decimal": "0.00",
+        "raw_line": "LOAN 000000000204 PRINCIPAL=+00000000000.00 RATE=005.00 TERM=0012 PAYMENT=         $0.00"
+      }
+    },
+    {
+      "id": "boundary_one_cent_principal",
+      "category": "zero_and_min",
+      "input": {
+        "loan_id": 205,
+        "account_number": 205,
+        "loan_type": "PERS",
+        "principal": "0.01",
+        "annual_rate_pct": "6.00",
+        "term_months": 12
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 205,
+        "error_message": null,
+        "payment_display": "$0.00",
+        "payment_decimal": "0.00",
+        "raw_line": "LOAN 000000000205 PRINCIPAL=+00000000000.01 RATE=006.00 TERM=0012 PAYMENT=         $0.00"
+      }
+    },
+    {
+      "id": "boundary_one_month_term_12pct",
+      "category": "zero_and_min",
+      "input": {
+        "loan_id": 206,
+        "account_number": 206,
+        "loan_type": "PERS",
+        "principal": "10000.00",
+        "annual_rate_pct": "12.00",
+        "term_months": 1
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 206,
+        "error_message": null,
+        "payment_display": "$10,100.00",
+        "payment_decimal": "10100.00",
+        "raw_line": "LOAN 000000000206 PRINCIPAL=+00000010000.00 RATE=012.00 TERM=0001 PAYMENT=    $10,100.00"
+      }
+    },
+    {
+      "id": "boundary_min_rate_001pct_1m",
+      "category": "zero_and_min",
+      "input": {
+        "loan_id": 207,
+        "account_number": 207,
+        "loan_type": "MORT",
+        "principal": "100000.00",
+        "annual_rate_pct": "0.01",
+        "term_months": 1
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 207,
+        "error_message": null,
+        "payment_display": "$100,000.83",
+        "payment_decimal": "100000.83",
+        "raw_line": "LOAN 000000000207 PRINCIPAL=+00000100000.00 RATE=000.01 TERM=0001 PAYMENT=   $100,000.83"
+      }
+    },
+    {
+      "id": "boundary_min_rate_001pct_360m",
+      "category": "zero_and_min",
+      "input": {
+        "loan_id": 208,
+        "account_number": 208,
+        "loan_type": "MORT",
+        "principal": "100000.00",
+        "annual_rate_pct": "0.01",
+        "term_months": 360
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 208,
+        "error_message": null,
+        "payment_display": "$278.19",
+        "payment_decimal": "278.19",
+        "raw_line": "LOAN 000000000208 PRINCIPAL=+00000100000.00 RATE=000.01 TERM=0360 PAYMENT=       $278.19"
+      }
+    },
+    {
+      "id": "boundary_high_rate_24pct_60m",
+      "category": "high_and_overflow",
+      "input": {
+        "loan_id": 301,
+        "account_number": 301,
+        "loan_type": "PERS",
+        "principal": "50000.00",
+        "annual_rate_pct": "24.00",
+        "term_months": 60
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 301,
+        "error_message": null,
+        "payment_display": "$1,438.39",
+        "payment_decimal": "1438.39",
+        "raw_line": "LOAN 000000000301 PRINCIPAL=+00000050000.00 RATE=024.00 TERM=0060 PAYMENT=     $1,438.39"
+      }
+    },
+    {
+      "id": "boundary_very_high_rate_9999pct_12m",
+      "category": "high_and_overflow",
+      "input": {
+        "loan_id": 302,
+        "account_number": 302,
+        "loan_type": "PERS",
+        "principal": "10000.00",
+        "annual_rate_pct": "99.99",
+        "term_months": 12
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 302,
+        "error_message": null,
+        "payment_display": "$1,349.89",
+        "payment_decimal": "1349.89",
+        "raw_line": "LOAN 000000000302 PRINCIPAL=+00000010000.00 RATE=099.99 TERM=0012 PAYMENT=     $1,349.89"
+      }
+    },
+    {
+      "id": "boundary_long_term_600m_6pct",
+      "category": "high_and_overflow",
+      "input": {
+        "loan_id": 303,
+        "account_number": 303,
+        "loan_type": "MORT",
+        "principal": "500000.00",
+        "annual_rate_pct": "6.00",
+        "term_months": 600
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 303,
+        "error_message": null,
+        "payment_display": "$2,632.02",
+        "payment_decimal": "2632.02",
+        "raw_line": "LOAN 000000000303 PRINCIPAL=+00000500000.00 RATE=006.00 TERM=0600 PAYMENT=     $2,632.02"
+      }
+    },
+    {
+      "id": "boundary_max_term_9999m_low_rate",
+      "category": "high_and_overflow",
+      "input": {
+        "loan_id": 304,
+        "account_number": 304,
+        "loan_type": "MORT",
+        "principal": "100000.00",
+        "annual_rate_pct": "0.12",
+        "term_months": 9999
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 304,
+        "error_message": null,
+        "payment_display": "$15.82",
+        "payment_decimal": "15.82",
+        "raw_line": "LOAN 000000000304 PRINCIPAL=+00000100000.00 RATE=000.12 TERM=9999 PAYMENT=        $15.82"
+      }
+    },
+    {
+      "id": "boundary_rate_factor_just_below_wrap",
+      "category": "high_and_overflow",
+      "input": {
+        "loan_id": 305,
+        "account_number": 305,
+        "loan_type": "PERS",
+        "principal": "10000.00",
+        "annual_rate_pct": "30.00",
+        "term_months": 466
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 305,
+        "error_message": null,
+        "payment_display": "$250.00",
+        "payment_decimal": "250.00",
+        "raw_line": "LOAN 000000000305 PRINCIPAL=+00000010000.00 RATE=030.00 TERM=0466 PAYMENT=       $250.00"
+      }
+    },
+    {
+      "id": "boundary_rate_factor_wrap_467m",
+      "category": "high_and_overflow",
+      "input": {
+        "loan_id": 306,
+        "account_number": 306,
+        "loan_type": "PERS",
+        "principal": "10000.00",
+        "annual_rate_pct": "30.00",
+        "term_months": 467
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 306,
+        "error_message": null,
+        "payment_display": "$250.13",
+        "payment_decimal": "250.13",
+        "raw_line": "LOAN 000000000306 PRINCIPAL=+00000010000.00 RATE=030.00 TERM=0467 PAYMENT=       $250.13"
+      }
+    },
+    {
+      "id": "boundary_large_principal_near_max_payment",
+      "category": "large_and_sign",
+      "input": {
+        "loan_id": 401,
+        "account_number": 401,
+        "loan_type": "MORT",
+        "principal": "999999999.00",
+        "annual_rate_pct": "12.00",
+        "term_months": 12
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 401,
+        "error_message": null,
+        "payment_display": "$88,848,788.67",
+        "payment_decimal": "88848788.67",
+        "raw_line": "LOAN 000000000401 PRINCIPAL=+00999999999.00 RATE=012.00 TERM=0012 PAYMENT=$88,848,788.67"
+      }
+    },
+    {
+      "id": "boundary_payment_size_error_overflow",
+      "category": "large_and_sign",
+      "input": {
+        "loan_id": 402,
+        "account_number": 402,
+        "loan_type": "MORT",
+        "principal": "99999999999.00",
+        "annual_rate_pct": "12.00",
+        "term_months": 12
+      },
+      "cobol_output": {
+        "status": "error",
+        "loan_id": 402,
+        "error_message": "SIZE ERROR IN PAYMENT CALC",
+        "payment_display": null,
+        "payment_decimal": null,
+        "raw_line": "LOAN 000000000402 ERROR: SIZE ERROR IN PAYMENT CALC"
+      }
+    },
+    {
+      "id": "boundary_negative_principal",
+      "category": "large_and_sign",
+      "input": {
+        "loan_id": 403,
+        "account_number": 403,
+        "loan_type": "PERS",
+        "principal": "-10000.00",
+        "annual_rate_pct": "6.00",
+        "term_months": 12
+      },
+      "cobol_output": {
+        "status": "ok",
+        "loan_id": 403,
+        "error_message": null,
+        "payment_display": "$860.66",
+        "payment_decimal": "860.66",
+        "raw_line": "LOAN 000000000403 PRINCIPAL=-00000010000.00 RATE=006.00 TERM=0012 PAYMENT=       $860.66"
+      }
+    }
+  ]
+}
